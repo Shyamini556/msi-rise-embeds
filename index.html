@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inspiration to Impact Scroll Story</title>
+  <style>
+    :root{
+      --bg: #0b0b0c;
+      --fg: #f7f7f7;
+      --muted: rgba(247,247,247,.72);
+      --card: rgba(255,255,255,.06);
+      --border: rgba(255,255,255,.12);
+      --accent: #d9c7a4; /* change this to your MSI theme accent */
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: transparent;
+    }
+
+    /* This wrapper keeps things neat inside an iframe */
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 18px 40px;
+      color: var(--fg);
+    }
+
+    .panel {
+      background: linear-gradient(180deg, var(--card), rgba(255,255,255,.03));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 18px;
+      overflow: hidden;
+    }
+
+    .kicker {
+      font-size: 12px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .title {
+      margin: 0 0 14px;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+
+    .hint {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .story {
+      display: grid;
+      gap: 14px;
+    }
+
+    .beat {
+      padding: 16px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .55s ease, transform .55s ease, border-color .55s ease;
+      will-change: opacity, transform;
+    }
+
+    .beat.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      border-color: rgba(217,199,164,.45);
+    }
+
+    .beat strong{
+      display: inline-block;
+      font-size: 18px;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .beat p{
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .bar {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: .75;
+      margin: 16px 0 4px;
+    }
+
+    /* Optional: reduce motion for accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      .beat { transition: none; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="panel">
+      <p class="kicker">Scroll story</p>
+      <h2 class="title">From Inspiration to Impact</h2>
+      <p class="hint">Scroll to reveal how trends move from ideas to market influence.</p>
+      <div class="bar"></div>
+
+      <div class="story" id="story">
+        <div class="beat">
+          <strong>Inspiration</strong>
+          <p>Emerging lifestyles, culture, and design signals shape what people notice and save.</p>
+        </div>
+
+        <div class="beat">
+          <strong>Design Direction</strong>
+          <p>Palettes, textures, and finishes evolve into a clear aesthetic customers recognize.</p>
+        </div>
+
+        <div class="beat">
+          <strong>Surface Story</strong>
+          <p>Materials become messages—helping MSI position products with purpose, not just specs.</p>
+        </div>
+
+        <div class="beat">
+          <strong>Marketing Impact</strong>
+          <p>Trends guide campaigns, visuals, and content that connect with designers, retailers, and homeowners.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Reveal beats as they come into view
+    const beats = Array.from(document.querySelectorAll('.beat'));
+
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          // stop observing once visible (keeps it smooth)
+          io.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.25 });
+
+    beats.forEach(b => io.observe(b));
+  </script>
+</body>
+</html>
